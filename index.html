@@ -109,28 +109,29 @@
       border-radius: 100px;
     }
 
-    /* Flower SVG decoration */
-    .flower-decoration {
+    /* Logo */
+    .logo {
       position: relative;
       z-index: 1;
       margin-bottom: 1rem;
     }
 
-    .flower-decoration svg {
-      width: 60px;
-      height: 60px;
-      opacity: 0.3;
+    .logo img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
     }
 
     /* About */
     .about {
       padding: 1.5rem;
       background: white;
-      margin: -1.5rem 1rem 0;
+      margin: 1rem 1rem 0;
       border-radius: 16px;
       box-shadow: 0 4px 24px rgba(0,0,0,0.08);
-      position: relative;
-      z-index: 2;
     }
 
     .about p {
@@ -199,7 +200,7 @@
 
     /* Contact actions */
     .actions {
-      padding: 1.75rem 1.5rem;
+      padding: 1.25rem 1.5rem 0.5rem;
       display: flex;
       flex-direction: column;
       gap: 0.6rem;
@@ -275,24 +276,17 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .about { animation: fadeInUp 0.5s ease 0.1s both; }
-    .services { animation: fadeInUp 0.5s ease 0.2s both; }
-    .actions { animation: fadeInUp 0.5s ease 0.3s both; }
+    .actions { animation: fadeInUp 0.4s ease 0.1s both; }
+    .about { animation: fadeInUp 0.4s ease 0.2s both; }
+    .services { animation: fadeInUp 0.4s ease 0.3s both; }
   </style>
 </head>
 <body>
   <div class="card">
     <!-- Header -->
     <header class="header">
-      <div class="flower-decoration">
-        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="50" cy="30" r="18" fill="rgba(240,184,39,0.5)" />
-          <circle cx="35" cy="50" r="18" fill="rgba(240,184,39,0.4)" />
-          <circle cx="65" cy="50" r="18" fill="rgba(240,184,39,0.4)" />
-          <circle cx="40" cy="70" r="18" fill="rgba(240,184,39,0.3)" />
-          <circle cx="60" cy="70" r="18" fill="rgba(240,184,39,0.3)" />
-          <circle cx="50" cy="52" r="10" fill="rgba(240,184,39,0.7)" />
-        </svg>
+      <div class="logo">
+        <img src="logo.jpg" alt="Natürlich aufblühen – Logo" width="120" height="120">
       </div>
       <div class="brand">Natürlich aufblühen</div>
       <div class="name">Monika Dünnwald</div>
@@ -302,6 +296,57 @@
         <span>Massagen</span>
       </div>
     </header>
+
+    <!-- Contact Actions -->
+    <section class="actions">
+      <!-- Save Contact -->
+      <button onclick="saveContact()" class="action-btn btn-save">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+          <polyline points="17,21 17,13 7,13 7,21"/>
+          <polyline points="7,3 7,8 15,8"/>
+        </svg>
+        <div>
+          Kontakt speichern
+          <span class="label-sub">Als Kontakt im Telefon ablegen</span>
+        </div>
+      </button>
+
+      <!-- Phone -->
+      <a href="tel:+4901639808780" class="action-btn btn-phone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        <div>
+          Anrufen
+          <span class="label-sub">0163 980 8780</span>
+        </div>
+      </a>
+
+      <!-- Email -->
+      <a href="mailto:monika@natuerlich-aufbluehen.de" class="action-btn btn-email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <div>
+          E-Mail schreiben
+          <span class="label-sub">monika@natuerlich-aufbluehen.de</span>
+        </div>
+      </a>
+
+      <!-- Maps -->
+      <a href="https://maps.google.com/?q=47877+Willich" target="_blank" rel="noopener" class="action-btn btn-maps">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <div>
+          Standort
+          <span class="label-sub">47877 Willich</span>
+        </div>
+      </a>
+    </section>
 
     <!-- About -->
     <section class="about">
@@ -343,57 +388,6 @@
       </div>
     </section>
 
-    <!-- Contact Actions -->
-    <section class="actions">
-      <!-- Phone -->
-      <a href="tel:+4901639808780" class="action-btn btn-phone">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
-        </svg>
-        <div>
-          Anrufen
-          <span class="label-sub">0163 980 8780</span>
-        </div>
-      </a>
-
-      <!-- Email -->
-      <a href="mailto:monika@natuerlich-aufbluehen.de" class="action-btn btn-email">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-          <polyline points="22,6 12,13 2,6"/>
-        </svg>
-        <div>
-          E-Mail schreiben
-          <span class="label-sub">monika@natuerlich-aufbluehen.de</span>
-        </div>
-      </a>
-
-      <!-- Maps -->
-      <a href="https://maps.google.com/?q=Klörather+Steg+1,+47877+Willich" target="_blank" rel="noopener" class="action-btn btn-maps">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
-          <circle cx="12" cy="10" r="3"/>
-        </svg>
-        <div>
-          Route planen
-          <span class="label-sub">Klörather Steg 1, 47877 Willich</span>
-        </div>
-      </a>
-
-      <!-- Save Contact -->
-      <button onclick="saveContact()" class="action-btn btn-save">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
-          <polyline points="17,21 17,13 7,13 7,21"/>
-          <polyline points="7,3 7,8 15,8"/>
-        </svg>
-        <div>
-          Kontakt speichern
-          <span class="label-sub">Als Kontakt im Telefon ablegen</span>
-        </div>
-      </button>
-    </section>
-
     <footer class="footer">
       Natürlich aufblühen · Monika Dünnwald
     </footer>
@@ -410,20 +404,28 @@
         'TITLE:Energiearbeit · Heilpflanzen · Massagen',
         'TEL;TYPE=CELL:+4901639808780',
         'EMAIL:monika@natuerlich-aufbluehen.de',
-        'ADR;TYPE=WORK:;;Klörather Steg 1;Willich;;47877;Deutschland',
+        'ADR;TYPE=WORK:;;;Willich;;47877;Deutschland',
         'NOTE:Quantenheilung\\, Kinesiologie\\, Fußreflexzonenmassage\\, Blockadenlöser\\, Chakrenausgleich\\, Massagen\\, Pflanzenkraft',
         'END:VCARD'
-      ].join('\n');
+      ].join('\r\n');
 
-      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Monika_Duennwald.vcf';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+      if (isIOS) {
+        // iOS: data-URI öffnet direkt die Kontakte-App
+        window.location.href = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcard);
+      } else {
+        // Android & Desktop: Blob-Download
+        var blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'Monika_Duennwald.vcf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
     }
   </script>
 </body>
