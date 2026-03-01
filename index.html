@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monika Dünnwald – Natürlich aufblühen</title>
+  <meta name="description" content="Energiearbeit · Heilpflanzen · Massagen – Monika Dünnwald in Willich">
+  <meta name="theme-color" content="#f0b827">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #f0b827;
+      --gold-light: #f5cc4a;
+      --teal: #1b6b6a;
+      --teal-dark: #0e4a4a;
+      --terra: #c44b2b;
+      --cream: #fef9ec;
+      --text: #2d2a26;
+      --text-light: #5a564f;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .card {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      padding: 2.5rem 1.5rem 3.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 200px;
+      height: 200px;
+      background: rgba(240, 184, 39, 0.1);
+      border-radius: 50%;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: -40px;
+      width: 150px;
+      height: 150px;
+      background: rgba(196, 75, 43, 0.1);
+      border-radius: 50%;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .name {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tagline {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tagline span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--teal-dark);
+      background: var(--gold);
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+    }
+
+    /* Flower SVG decoration */
+    .flower-decoration {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 1rem;
+    }
+
+    .flower-decoration svg {
+      width: 60px;
+      height: 60px;
+      opacity: 0.3;
+    }
+
+    /* About */
+    .about {
+      padding: 1.5rem;
+      background: white;
+      margin: -1.5rem 1rem 0;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 2;
+    }
+
+    .about p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-light);
+    }
+
+    /* Services */
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+    }
+
+    .services {
+      padding: 1.75rem 1rem 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      padding: 0 0.5rem;
+    }
+
+    .service {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.7rem 0.8rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transition: transform 0.2s;
+    }
+
+    .service:active {
+      transform: scale(0.97);
+    }
+
+    .service-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .service span {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .dot-1 { background: #c98fd0; }
+    .dot-2 { background: #2d2b7c; }
+    .dot-3 { background: #3a6fa0; }
+    .dot-4 { background: #3a8c5c; }
+    .dot-5 { background: #1b9e9e; }
+    .dot-6 { background: #e8943a; }
+    .dot-7 { background: #a83232; }
+
+    /* Contact actions */
+    .actions {
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .action-btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .action-btn .label-sub {
+      font-size: 0.75rem;
+      font-weight: 400;
+      opacity: 0.7;
+      display: block;
+    }
+
+    .btn-phone {
+      background: var(--teal);
+      color: white;
+    }
+
+    .btn-email {
+      background: var(--gold);
+      color: var(--teal-dark);
+    }
+
+    .btn-maps {
+      background: var(--terra);
+      color: white;
+    }
+
+    .btn-save {
+      background: var(--teal-dark);
+      color: var(--gold);
+      font-family: inherit;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.7rem;
+      color: var(--text-light);
+      opacity: 0.5;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .about { animation: fadeInUp 0.5s ease 0.1s both; }
+    .services { animation: fadeInUp 0.5s ease 0.2s both; }
+    .actions { animation: fadeInUp 0.5s ease 0.3s both; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Header -->
+    <header class="header">
+      <div class="flower-decoration">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="30" r="18" fill="rgba(240,184,39,0.5)" />
+          <circle cx="35" cy="50" r="18" fill="rgba(240,184,39,0.4)" />
+          <circle cx="65" cy="50" r="18" fill="rgba(240,184,39,0.4)" />
+          <circle cx="40" cy="70" r="18" fill="rgba(240,184,39,0.3)" />
+          <circle cx="60" cy="70" r="18" fill="rgba(240,184,39,0.3)" />
+          <circle cx="50" cy="52" r="10" fill="rgba(240,184,39,0.7)" />
+        </svg>
+      </div>
+      <div class="brand">Natürlich aufblühen</div>
+      <div class="name">Monika Dünnwald</div>
+      <div class="tagline">
+        <span>Energiearbeit</span>
+        <span>Heilpflanzen</span>
+        <span>Massagen</span>
+      </div>
+    </header>
+
+    <!-- About -->
+    <section class="about">
+      <p>Ich bin Monika, ich möchte dich unterstützen dein eigenes Potential voll auszuschöpfen, dazu braucht es Offenheit, Selbstreflexion und Mut, alte Gewohnheiten loszulassen. Kleine Rituale können Freude und Achtsamkeit fördern. Ich helfe dir Herausforderungen als Chance zur persönlichen Entwicklung zu sehen und deinen Alltag mit mehr Leichtigkeit und Freude zu gestalten.</p>
+    </section>
+
+    <!-- Services -->
+    <section class="services">
+      <h2 class="section-title">Meine Angebote</h2>
+      <div class="services-grid">
+        <div class="service">
+          <div class="service-dot dot-1"></div>
+          <span>Quantenheilung</span>
+        </div>
+        <div class="service">
+          <div class="service-dot dot-2"></div>
+          <span>Kinesiologie</span>
+        </div>
+        <div class="service">
+          <div class="service-dot dot-3"></div>
+          <span>Fußreflex&shy;zonenmassage</span>
+        </div>
+        <div class="service">
+          <div class="service-dot dot-4"></div>
+          <span>Blockadenlöser</span>
+        </div>
+        <div class="service">
+          <div class="service-dot dot-5"></div>
+          <span>Chakren&shy;ausgleich</span>
+        </div>
+        <div class="service">
+          <div class="service-dot dot-6"></div>
+          <span>Massagen</span>
+        </div>
+        <div class="service">
+          <div class="service-dot dot-7"></div>
+          <span>Pflanzenkraft</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Actions -->
+    <section class="actions">
+      <!-- Phone -->
+      <a href="tel:+4901639808780" class="action-btn btn-phone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        <div>
+          Anrufen
+          <span class="label-sub">0163 980 8780</span>
+        </div>
+      </a>
+
+      <!-- Email -->
+      <a href="mailto:monika@natuerlich-aufbluehen.de" class="action-btn btn-email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <div>
+          E-Mail schreiben
+          <span class="label-sub">monika@natuerlich-aufbluehen.de</span>
+        </div>
+      </a>
+
+      <!-- Maps -->
+      <a href="https://maps.google.com/?q=Klörather+Steg+1,+47877+Willich" target="_blank" rel="noopener" class="action-btn btn-maps">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <div>
+          Route planen
+          <span class="label-sub">Klörather Steg 1, 47877 Willich</span>
+        </div>
+      </a>
+
+      <!-- Save Contact -->
+      <button onclick="saveContact()" class="action-btn btn-save">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+          <polyline points="17,21 17,13 7,13 7,21"/>
+          <polyline points="7,3 7,8 15,8"/>
+        </svg>
+        <div>
+          Kontakt speichern
+          <span class="label-sub">Als Kontakt im Telefon ablegen</span>
+        </div>
+      </button>
+    </section>
+
+    <footer class="footer">
+      Natürlich aufblühen · Monika Dünnwald
+    </footer>
+  </div>
+
+  <script>
+    function saveContact() {
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'FN:Monika Dünnwald',
+        'N:Dünnwald;Monika;;;',
+        'ORG:Natürlich aufblühen',
+        'TITLE:Energiearbeit · Heilpflanzen · Massagen',
+        'TEL;TYPE=CELL:+4901639808780',
+        'EMAIL:monika@natuerlich-aufbluehen.de',
+        'ADR;TYPE=WORK:;;Klörather Steg 1;Willich;;47877;Deutschland',
+        'NOTE:Quantenheilung\\, Kinesiologie\\, Fußreflexzonenmassage\\, Blockadenlöser\\, Chakrenausgleich\\, Massagen\\, Pflanzenkraft',
+        'END:VCARD'
+      ].join('\n');
+
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Monika_Duennwald.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
